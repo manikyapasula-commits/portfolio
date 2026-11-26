@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pasula Manikya – Software Developer</title>
+<meta name="description" content="Pasula Manikya, B.Tech CSE (Data Science) student building web apps with Python, Flask and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050816; --bg2:#0b1226; --card:rgba(18,26,52,.62); --ink:#e9eeff; --muted:#93a0c4; --line:rgba(140,160,255,.22);
+  --a1:#27e1ff; --a2:#9b6bff; --a3:#ff5fd2; --on-a:#04101c; --glow:rgba(39,225,255,.35);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#f3f5ff; --bg2:#e6eaff; --card:rgba(255,255,255,.75); --ink:#12172f; --muted:#4d5880; --line:rgba(70,80,160,.22);
+    --a1:#0a7fd1; --a2:#6a3cf0; --a3:#d0309c; --on-a:#ffffff; --glow:rgba(106,60,240,.25); color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f3f5ff; --bg2:#e6eaff; --card:rgba(255,255,255,.75); --ink:#12172f; --muted:#4d5880; --line:rgba(70,80,160,.22);
+  --a1:#0a7fd1; --a2:#6a3cf0; --a3:#d0309c; --on-a:#ffffff; --glow:rgba(106,60,240,.25); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4.5rem)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 "Manrope",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60rem 40rem at 85% -10%,color-mix(in srgb,var(--a2) 22%,transparent),transparent 60%),
+  radial-gradient(50rem 36rem at -10% 40%,color-mix(in srgb,var(--a1) 14%,transparent),transparent 60%),var(--bg)}
+h1,h2,h3{font-family:"Unbounded","Manrope",system-ui,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+/* nav */
+header.nav{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:1rem}
+.logo{font-family:"Unbounded",sans-serif;font-weight:700;text-decoration:none;font-size:1rem}
+.logo b{color:var(--a1)}
+.nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav a.l{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+.nav a.l:hover{color:var(--ink)}
+#theme{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.35rem .85rem;font:600 .85rem "Manrope",sans-serif;cursor:pointer}
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 4rem);min-height:calc(100svh - 4rem);display:flex;align-items:center;overflow:hidden}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:3rem;padding-bottom:3rem}
+.hero .hi{color:var(--a1);font-weight:700;margin:0 0 1rem}
+.hero h1{font-size:clamp(2.6rem,8.6vw,6.2rem);font-weight:700;max-width:12ch;text-shadow:0 0 40px var(--glow)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:34rem;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 2rem}
+.type{color:var(--ink);font-weight:700;border-right:2px solid var(--a1);padding-right:3px}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s}
+.btn.p{background:linear-gradient(100deg,var(--a1),var(--a2));color:var(--on-a);border-color:transparent;box-shadow:0 8px 30px var(--glow)}
+.btn:hover{transform:translateY(-3px)}
+/* sections */
+section{padding:clamp(3.5rem,8vw,6rem) 0}
+.sh{font-size:clamp(1.7rem,4.4vw,2.7rem);margin-bottom:2.5rem}
+.sh::after{content:"";display:block;width:4.5rem;height:4px;border-radius:4px;margin-top:1rem;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card:hover{box-shadow:0 18px 50px var(--glow)}
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:start}
+.about p{margin:0 0 1.1rem;max-width:60ch;color:var(--muted)}
+.about p:first-child{color:var(--ink);font-size:1.2rem}
+.facts{display:grid;gap:1rem}
+.facts div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.7rem}
+.facts span{color:var(--muted)}
+.facts b{text-align:right}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.25rem;perspective:1000px}
+.skills h3{font-size:1rem;margin-bottom:1rem;color:var(--a1)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;font-size:.92rem;background:color-mix(in srgb,var(--a2) 10%,transparent)}
+/* project */
+.proj{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;perspective:1200px}
+.proj h3{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:.5rem}
+.proj .sub{color:var(--a1);font-weight:700;margin:0 0 1.1rem}
+.proj ul.f{margin:0 0 1.3rem;padding-left:1.15rem;color:var(--muted)}
+.proj ul.f li{margin-bottom:.55rem}
+.flow{display:grid;gap:.7rem;align-content:center}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;background:color-mix(in srgb,var(--a1) 7%,transparent);display:flex;gap:.8rem;align-items:center;font-weight:600}
+.flow div:nth-child(even){margin-left:1.5rem;background:color-mix(in srgb,var(--a2) 10%,transparent)}
+.flow i{font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a);font-size:.85rem;flex:none}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 1.8rem;border-left:2px solid var(--line)}
+.tl li{position:relative;padding-bottom:2rem}
+.tl li::before{content:"";position:absolute;left:calc(-1.8rem - 7px);top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--a1);box-shadow:0 0 14px var(--a1)}
+.tl time{color:var(--a1);font-weight:700;font-size:.92rem}
+.tl h3{font-size:1.2rem;margin:.25rem 0 .2rem}
+.tl p{margin:0;color:var(--muted)}
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;list-style:none;margin:0;padding:0}
+.certs li{display:flex;flex-direction:column;gap:.25rem}
+.certs strong{font-size:1.02rem}
+.certs span{color:var(--muted);font-size:.92rem}
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(2rem,6.5vw,4.4rem);max-width:16ch;margin:0 auto 1.5rem}
+.contact .mail{display:inline-block;font-family:"Unbounded",sans-serif;font-weight:500;font-size:clamp(1rem,2.8vw,1.6rem);padding:1rem 1.6rem;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;word-break:break-all;box-shadow:0 0 40px var(--glow)}
+.links{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin:2rem 0}
+footer{padding:2rem 0 3rem;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .nav li.hide{display:none}
+  .about,.proj{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">manikya<b>.dev</b></a>
+    <nav aria-label="Main"><ul>
+      <li class="hide"><a class="l" href="#about">About</a></li>
+      <li class="hide"><a class="l" href="#skills">Skills</a></li>
+      <li class="hide"><a class="l" href="#project">Project</a></li>
+      <li class="hide"><a class="l" href="#education">Education</a></li>
+      <li class="hide"><a class="l" href="#contact">Contact</a></li>
+      <li><button id="theme" type="button" aria-label="Switch colour theme">Theme</button></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="hi">Hi, I’m</p>
+      <h1>Pasula <em>Manikya</em></h1>
+      <p class="lead">Computer Science (Data Science) student who builds practical web apps. I’m looking for <span class="type" id="type">a Software Developer internship</span></p>
+      <div class="btns">
+        <a class="btn p" href="#project">View my project</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about"><div class="wrap">
+    <h2 class="sh">About me</h2>
+    <div class="about">
+      <div>
+        <p>I’m a B.Tech student in Computer Science and Engineering (Data Science) at Vardhaman College of Engineering, and I love turning ideas into software that works.</p>
+        <p>I’m strongest in Java, Python, data structures and algorithms, databases, and web development. I’ve built full projects with Flask, SQLite, HTML, CSS and JavaScript, and I learn quickly, solve problems carefully, and enjoy working in a team.</p>
+        <p>I’m seeking a Software Developer internship or an entry-level role where I can apply what I know and keep growing as an engineer.</p>
+      </div>
+      <div class="card tilt facts">
+        <div><span>Name</span><b>Pasula Manikya</b></div>
+        <div><span>Studying</span><b>B.Tech CSE (Data Science)</b></div>
+        <div><span>Graduating</span><b>May 2028</b></div>
+        <div><span>Based in</span><b>Shamshabad, Ranga Reddy</b></div>
+        <div style="border:0;padding:0"><span>Looking for</span><b>Internship / entry-level</b></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="skills"><div class="wrap">
+    <h2 class="sh">Skills</h2>
+    <div class="skills">
+      <div class="card tilt"><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>SQL</li><li>JavaScript</li></ul></div>
+      <div class="card tilt"><h3>Web development</h3><ul class="chips"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Flask</li></ul></div>
+      <div class="card tilt"><h3>Data and databases</h3><ul class="chips"><li>SQLite</li><li>Oracle SQL</li><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul></div>
+      <div class="card tilt"><h3>Computer science core</h3><ul class="chips"><li>Data Structures and Algorithms</li><li>DBMS</li><li>Operating Systems</li><li>Computer Networks</li><li>OOP</li></ul></div>
+    </div>
+  </div></section>
+
+  <section id="project"><div class="wrap">
+    <h2 class="sh">Project</h2>
+    <article class="card tilt proj">
+      <div>
+        <h3>Bus Reservation Management System</h3>
+        <p class="sub">Flask · SQLite · HTML · CSS · JavaScript</p>
+        <ul class="f">
+          <li>A web app that automates the whole bus booking process, from searching for a bus to confirming a ticket.</li>
+          <li>Includes user authentication, bus search, seat booking, payment simulation and ticket confirmation.</li>
+          <li>Database designed with SQL, CRUD operations and primary–foreign key relationships.</li>
+          <li>Frontend and backend integrated to make reservations faster and simpler.</li>
+        </ul>
+        <div class="btns"><a class="btn p" href="https://github.com/manikyapasula-commits" target="_blank" rel="noopener">View my GitHub profile</a></div>
+      </div>
+      <div class="flow" aria-label="Booking flow">
+        <div><i>1</i>Sign up or log in</div>
+        <div><i>2</i>Search for a bus</div>
+        <div><i>3</i>Pick your seat</div>
+        <div><i>4</i>Pay (simulated)</div>
+        <div><i>5</i>Get ticket confirmation</div>
+      </div>
+    </article>
+  </div></section>
+
+  <section id="education"><div class="wrap">
+    <h2 class="sh">Education</h2>
+    <ol class="tl">
+      <li><time>Aug 2024 – May 2028</time><h3>B.Tech, Computer Science and Engineering (Data Science)</h3><p>Vardhaman College of Engineering</p></li>
+      <li><time>May 2022 – Mar 2024</time><h3>Intermediate, MPC</h3><p>Viswa Vikas Junior College</p></li>
+    </ol>
+  </div></section>
+
+  <section id="certs"><div class="wrap">
+    <h2 class="sh">Certifications</h2>
+    <ul class="certs">
+      <li class="card tilt"><strong>Java (Basic)</strong><span>HackerRank · Jul 2026</span></li>
+      <li class="card tilt"><strong>SQL (Basic)</strong><span>HackerRank · Jul 2026</span></li>
+      <li class="card tilt"><strong>CSS (Basic)</strong><span>HackerRank · Jul 2026</span></li>
+      <li class="card tilt"><strong>Problem Solving (Basic)</strong><span>HackerRank · Jun 2026</span></li>
+      <li class="card tilt"><strong>AI Workshop and Hackathon</strong><span>Vardhaman College of Engineering, Hyderabad, and RGM College of Engineering, Nandyal · Jan 2026</span></li>
+      <li class="card tilt"><strong>Online courses</strong><span>HP LIFE · Sep 2025</span></li>
+    </ul>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <h2>Let’s build something together.</h2>
+    <a class="mail" href="mailto:manikyapasula@gmail.com">manikyapasula@gmail.com</a>
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/manikya-pasula-b97848345" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/manikyapasula-commits" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div></section>
+</main>
+<footer>© 2026 Pasula Manikya · Shamshabad, Ranga Reddy</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement;
+  function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+
+  // Theme toggle
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':!matchMedia('(prefers-color-scheme: light)').matches;
+    root.dataset.theme=dark?'light':'dark';
+    setTimeout(recolor,30);
+  });
+
+  // 3D hero
+  var canvas=document.getElementById('stage'),renderer,scene,camera,core,shell,ring,pts,mats=[];
+  var mx=0,my=0,tx=0,ty=0;
+  function recolor(){
+    if(!mats.length)return;
+    mats[0].color.set(css('--a1'));mats[1].color.set(css('--a2'));mats[2].color.set(css('--a3'));mats[3].color.set(css('--a1'));
+  }
+  try{
+    renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(50,1,.1,100);camera.position.z=6;
+    var m0=new THREE.MeshBasicMaterial({color:css('--a1'),wireframe:true,transparent:true,opacity:.75});
+    var m1=new THREE.MeshBasicMaterial({color:css('--a2'),wireframe:true,transparent:true,opacity:.45});
+    var m2=new THREE.MeshBasicMaterial({color:css('--a3'),transparent:true,opacity:.8});
+    var m3=new THREE.PointsMaterial({color:css('--a1'),size:.035,transparent:true,opacity:.8});
+    mats=[m0,m1,m2,m3];
+    core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,1),m0);
+    shell=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,2),m1);
+    ring=new THREE.Mesh(new THREE.TorusGeometry(2.9,.012,8,160),m2);
+    ring.rotation.x=1.2;
+    var n=700,pos=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var r=3.2+Math.random()*3.5,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);
+      pos[i*3]=r*Math.sin(b)*Math.cos(a);pos[i*3+1]=r*Math.sin(b)*Math.sin(a);pos[i*3+2]=r*Math.cos(b);
+    }
+    var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    pts=new THREE.Points(pg,m3);
+    var group=new THREE.Group();group.add(core,shell,ring,pts);scene.add(group);
+    var hero=canvas.parentElement;
+    function size(){
+      var w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+      // push the object to the right on wide screens, behind text on narrow
+      group.position.x=w>860?2.6:0;group.position.y=w>860?0:1.2;
+      var s=w>860?1:.8;group.scale.set(s,s,s);camera.updateProjectionMatrix();
+    }
+    size();addEventListener('resize',size);
+    addEventListener('pointermove',function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2});
+    var t0=0;
+    function frame(t){
+      var d=(t-t0)/1000;t0=t;
+      mx+=(tx-mx)*.05;my+=(ty-my)*.05;
+      core.rotation.y+=d*.25;core.rotation.x+=d*.12;
+      shell.rotation.y-=d*.12;shell.rotation.z+=d*.08;
+      ring.rotation.z+=d*.3;pts.rotation.y+=d*.03;
+      group.rotation.y=mx*.5;group.rotation.x=my*.35;
+      renderer.render(scene,camera);
+      if(!reduce)requestAnimationFrame(frame);
+    }
+    if(reduce){frame(0)}else{requestAnimationFrame(frame)}
+  }catch(e){canvas.style.display='none'}
+
+  // Card tilt
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.tilt').forEach(function(el){
+      el.addEventListener('pointermove',function(e){
+        var b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+        el.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(6px)';
+      });
+      el.addEventListener('pointerleave',function(){el.style.transform=''});
+    });
+  }
+
+  // Rotating role text
+  var roles=['a Software Developer internship','an entry-level developer role','a team to learn and grow with'];
+  var el=document.getElementById('type');
+  if(!reduce){
+    var ri=0,ci=roles[0].length,del=true;
+    (function tick(){
+      var w=roles[ri];
+      if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}
+      else{ci++;if(ci>=roles[ri].length){del=true;setTimeout(tick,1800);el.textContent=roles[ri].slice(0,ci);return}}
+      el.textContent=roles[ri].slice(0,ci);
+      setTimeout(tick,del?35:70);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
